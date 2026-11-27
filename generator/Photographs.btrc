@@ -1,5 +1,5 @@
-import Library.FileSystem;
-import Library.Image.JPEG;
+import Library.System.FileSystem;
+import Library.Media.Image.JPEG;
 
 class Photographs {
     class Vector<string> names(string path) {

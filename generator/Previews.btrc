@@ -1,6 +1,6 @@
-import Library.Console;
-import Library.FileSystem;
-import Library.Image.JPEG;
+import Library.System.Terminal.Console;
+import Library.System.FileSystem;
+import Library.Media.Image.JPEG;
 import ./Photographs.btrc;
 
 bool needsPreview(FileSnapshot original, string path) {

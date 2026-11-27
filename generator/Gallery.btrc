@@ -1,8 +1,6 @@
-import Library.Bytes;
-import Library.Console;
-import Library.FileSystem;
-import Library.HTTP.HTTPUrl;
-import Library.Vector;
+import Library.System.Terminal.Console;
+import Library.System.FileSystem;
+import Library.Net.HTTP.HTTPUrl;
 import ./Photographs.btrc;
 
 void render(string root, string templatePath) {
