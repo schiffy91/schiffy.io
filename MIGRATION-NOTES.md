@@ -25,11 +25,13 @@ python3 -m src.compiler.python.main generator/Previews.btrc -o out.c
 
 That run type-checks every stdlib call the generator makes (`FileSystem.inspectExact`, `Directory.entries`, `JPEGHeader.inspect`, `JPEGPhoto.thumbnail`, `HTTPUrl.encode`), so each of them still exists with the same shape.
 
+The C emitted for `Gallery.btrc` was then compiled with `cc -std=c11` on macOS and run against a scratch site directory whose `img` points at `docs/img`. The `index.html` it wrote is byte-identical to `docs/index.html`, which is what the flake's `published-page` check asserts.
+
 ## What was not checked
 
-- The generated C was not compiled, and neither program was run, because the flake still builds against the old btrc.
-- The `published-page` check was not run, so it is unproven that the new stdlib regenerates `docs/index.html` byte for byte.
-- Nothing here is specific to Linux.
+- `nix flake check` itself was not run, because the flake still builds against the old btrc.
+- `previews` was transpiled but not run, so `JPEGPhoto.thumbnail` under the new stdlib is type-checked only. Its output is JPEG bytes; if the encoder changed, existing previews would be rewritten with different bytes the next time an original changes.
+- The Linux builds were not made. Nothing here is specific to an operating system.
 
 ## Remaining steps
 
