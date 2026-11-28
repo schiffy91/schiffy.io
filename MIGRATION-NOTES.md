@@ -16,7 +16,7 @@ No call site needed a change by hand. `generator/btrc.toml` is unchanged.
 
 ## What was checked
 
-Both programs transpile with no diagnostics through the Python reference compiler of the new btrc tree (btrc `a299d644c`, on macOS aarch64):
+Both programs transpile with no diagnostics through the Python reference compiler of the new btrc tree (btrc `a299d644c` for the first pass, rechecked with `8525f5920`, which adds the stdlib and codemod fix pass, on macOS aarch64). The improved codemod changes nothing here:
 
 ```sh
 python3 -m src.compiler.python.main generator/Gallery.btrc -o out.c
@@ -25,7 +25,7 @@ python3 -m src.compiler.python.main generator/Previews.btrc -o out.c
 
 That run type-checks every stdlib call the generator makes (`FileSystem.inspectExact`, `Directory.entries`, `JPEGHeader.inspect`, `JPEGPhoto.thumbnail`, `HTTPUrl.encode`), so each of them still exists with the same shape.
 
-The C emitted for `Gallery.btrc` was then compiled with `cc -std=c11` on macOS and run against a scratch site directory whose `img` points at `docs/img`. The `index.html` it wrote is byte-identical to `docs/index.html`, which is what the flake's `published-page` check asserts.
+The C emitted for `Gallery.btrc` was then compiled with `cc -std=c11` on macOS and run against a scratch site directory whose `img` points at `docs/img`. The `index.html` it wrote is byte-identical to `docs/index.html`, which is what the flake's `published-page` check asserts. That still holds with `8525f5920`.
 
 ## What was not checked
 
