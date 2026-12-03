@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796223830,
-        "narHash": "sha256-gdXPPUCCeG0y6pqtAVz/i6b+Z10M+GDCV03v5+wRfDg=",
+        "lastModified": 1796257808,
+        "narHash": "sha256-ZQYF3yVDP9gMlurad2YQ3KTCwKpt24IbQ550mtJd73Q=",
         "owner": "schiffy91",
         "repo": "btrc",
-        "rev": "013abdd313df7eacc9fa74179394f3735fc8cb60",
+        "rev": "249fa078ad28b1f98c9f677038a545a78a726ca9",
         "type": "github"
       },
       "original": {
